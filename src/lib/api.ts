@@ -20,7 +20,10 @@ async function request(
 ): Promise<unknown> {
     const params = new URLSearchParams();
     for (const [key, value] of Object.entries(query)) {
-        if (value) params.set(key, String(value));
+        const values = typeof value === 'string' ? [value] : (value ?? []);
+        for (const item of values) {
+            if (item) params.append(key, item);
+        }
     }
 
     const response = await handle({ method, path, query: params, body });

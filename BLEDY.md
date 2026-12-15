@@ -31,3 +31,7 @@ Poprawka: fix(kolekcja): refetch clouds when rarity filter changes
 issue (non-blocking): `src/app/kolekcja/search-params.ts:4` `rzadkosc` is parsed with `parseAsString`, so any value is passed to the API and `?rzadkosc=xyz` ends on the error page (422). CONVENTIONS §2/§4 call for enum values from the `as const` array; `parseAsStringLiteral(RARITIES)` drops unknown values and types the state as `Rarity`.
 
 Poprawka: fix(kolekcja): ignore unknown rarity in URL
+
+issue (non-blocking): `src/components/ui/dialog.tsx:28` The dialog close button contains only an `aria-hidden` icon, so it has no accessible name and screen readers announce just "button" (WCAG 4.1.2 Name, Role, Value).
+
+Poprawka: fix(ui): give dialog close button an accessible name

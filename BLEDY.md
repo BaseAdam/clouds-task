@@ -23,3 +23,7 @@ Poprawka: fix(session): default to guest when no role is chosen
 issue (non-blocking): `src/lib/session/actions.ts:8` `setRole` stores `String(formData.get('role'))` without validation. A Server Action is a public endpoint, so any value (or the string `"null"`) can be written to the cookie. `getRole` happens to ignore invalid values, but input should be validated at the trust boundary with the existing `roleSchema`.
 
 Poprawka: fix(session): validate role before saving it
+
+issue (blocking): `src/app/kolekcja/search-params.ts:4` nuqs updates are shallow by default, so clicking a rarity changes the URL but the Server Component never re-renders and the list stays unfiltered until a full reload. The parser needs `shallow: false`.
+
+Poprawka: fix(kolekcja): refetch clouds when rarity filter changes

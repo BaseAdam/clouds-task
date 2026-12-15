@@ -55,7 +55,7 @@ export async function SightingList({ weather }: { weather: Weather[] }) {
                                 </Link>
                             </h2>
                             <RarityBadge rarity={sighting.cloud.rarity} />
-                            <p className="text-sm wrap-break-word text-on-surface-variant">
+                            <p className="text-sm wrap-anywhere text-on-surface-variant">
                                 <time dateTime={sighting.spottedOn}>
                                     {formatDate(sighting.spottedOn)}
                                 </time>
@@ -63,9 +63,7 @@ export async function SightingList({ weather }: { weather: Weather[] }) {
                                 {sighting.place}
                             </p>
                             {sighting.note && (
-                                <p className="wrap-break-word">
-                                    {sighting.note}
-                                </p>
+                                <p className="wrap-anywhere">{sighting.note}</p>
                             )}
                         </div>
                     </article>

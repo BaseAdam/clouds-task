@@ -47,3 +47,7 @@ Poprawka: fix(header): wrap header on narrow screens
 nitpick (non-blocking): `src/app/kolekcja/loading.tsx:1` The collection skeleton also wraps the `/kolekcja/[id]` segment, so opening a cloud shows a grid of card placeholders and "Ładowanie kolekcji" before the details page. A `loading.tsx` next to `[id]/page.tsx` gives the details page a matching skeleton.
 
 Poprawka: fix(kolekcja): show cloud details skeleton while loading
+
+issue (non-blocking): `src/server/router.ts:146` `POST /sightings` checks the date with `Date.parse`, which in V8 accepts impossible dates and rolls them over (`2026-02-30` parses as 2 March), so the API stores a date that does not exist. Not fixed: `src/server/` is treated as a third-party service. The form and the Server Action validate `spotted_on` with `z.iso.date()`, which rejects such dates before they reach the API.
+
+Poprawka: not fixed (`src/server/` is out of scope); mitigated in feat(dziennik): add sighting form for observers

@@ -31,8 +31,8 @@ export function AddSightingDialog({ clouds }: { clouds: Cloud[] }) {
     const [status, setStatus] = useState('');
 
     return (
-        <div className="flex flex-wrap items-center gap-3">
-            <output className="text-sm text-on-surface-variant">
+        <div className="flex flex-wrap items-center gap-y-3">
+            <output className="text-sm text-on-surface-variant not-empty:me-3">
                 {status}
             </output>
             <Dialog

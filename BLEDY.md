@@ -43,3 +43,7 @@ Poprawka: fix(kolekcja): stop announcing cloud name twice in card
 issue (non-blocking): `src/components/Header.tsx:12` The header row does not wrap. At 360 px the logo, navigation and role switch need 404 px, so the page scrolls horizontally and the "Obserwator" button is cut off, while README and CONVENTIONS §5 require the view to work from 360 px.
 
 Poprawka: fix(header): wrap header on narrow screens
+
+nitpick (non-blocking): `src/app/kolekcja/loading.tsx:1` The collection skeleton also wraps the `/kolekcja/[id]` segment, so opening a cloud shows a grid of card placeholders and "Ładowanie kolekcji" before the details page. A `loading.tsx` next to `[id]/page.tsx` gives the details page a matching skeleton.
+
+Poprawka: fix(kolekcja): show cloud details skeleton while loading

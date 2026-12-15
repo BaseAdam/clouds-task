@@ -27,6 +27,9 @@ export async function Header() {
                     <Button asChild variant="ghost" size="sm">
                         <Link href="/kolekcja">Kolekcja</Link>
                     </Button>
+                    <Button asChild variant="ghost" size="sm">
+                        <Link href="/dziennik">Dziennik</Link>
+                    </Button>
                 </nav>
 
                 <form action={setRole} className="ml-auto">

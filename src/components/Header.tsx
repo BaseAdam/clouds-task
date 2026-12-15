@@ -23,34 +23,49 @@ export async function Header() {
                     Album chmurek
                 </Link>
 
-                <nav aria-label="Główna" className="flex gap-1">
-                    <Button asChild variant="ghost" size="sm">
-                        <Link href="/kolekcja">Kolekcja</Link>
-                    </Button>
-                    <Button asChild variant="ghost" size="sm">
-                        <Link href="/dziennik">Dziennik</Link>
-                    </Button>
-                </nav>
+                <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                    <nav aria-label="Główna" className="flex gap-1">
+                        <Button
+                            asChild
+                            variant="ghost"
+                            size="sm"
+                            className="px-2 md:px-3"
+                        >
+                            <Link href="/kolekcja">Kolekcja</Link>
+                        </Button>
+                        <Button
+                            asChild
+                            variant="ghost"
+                            size="sm"
+                            className="px-2 md:px-3"
+                        >
+                            <Link href="/dziennik">Dziennik</Link>
+                        </Button>
+                    </nav>
 
-                <form action={setRole} className="ml-auto">
-                    <fieldset className="flex items-center gap-1 rounded-full border-2 border-outline-variant bg-surface-container p-1">
-                        <legend className="sr-only">Rola</legend>
-                        {roleSchema.options.map((role) => (
-                            <Button
-                                key={role}
-                                name="role"
-                                value={role}
-                                size="sm"
-                                variant={
-                                    role === currentRole ? 'primary' : 'ghost'
-                                }
-                                aria-pressed={role === currentRole}
-                            >
-                                {roleLabels[role]}
-                            </Button>
-                        ))}
-                    </fieldset>
-                </form>
+                    <form action={setRole} className="ml-auto">
+                        <fieldset className="flex items-center gap-1 rounded-full border-2 border-outline-variant bg-surface-container p-1">
+                            <legend className="sr-only">Rola</legend>
+                            {roleSchema.options.map((role) => (
+                                <Button
+                                    key={role}
+                                    name="role"
+                                    value={role}
+                                    size="sm"
+                                    className="px-2 md:px-3"
+                                    variant={
+                                        role === currentRole
+                                            ? 'primary'
+                                            : 'ghost'
+                                    }
+                                    aria-pressed={role === currentRole}
+                                >
+                                    {roleLabels[role]}
+                                </Button>
+                            ))}
+                        </fieldset>
+                    </form>
+                </div>
             </div>
         </header>
     );

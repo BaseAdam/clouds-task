@@ -15,5 +15,5 @@ export const roleLabels: Record<Role, string> = {
 export async function getRole(): Promise<Role> {
     const cookieStore = await cookies();
     const role = roleSchema.safeParse(cookieStore.get(ROLE_COOKIE)?.value);
-    return role.success ? role.data : 'observer';
+    return role.success ? role.data : 'guest';
 }

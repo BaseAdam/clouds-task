@@ -15,3 +15,7 @@ Poprawka: fix(przyklad): include the last item
 issue (blocking): `src/lib/api.ts:23` Array query values are serialized with `String(value)`, so `{ weather: ['sunny', 'rainy'] }` is sent as `weather=sunny,rainy` and `[]` as `weather=`. The API expects a repeated key (`?weather=sunny&weather=rainy`, API.md) and answers 422 to both, so a multi-value filter cannot work.
 
 Poprawka: fix(api): send array query params as repeated keys
+
+issue (blocking): `src/lib/session/role.ts:18` A visitor without the `role` cookie is treated as an Observer. README says that whoever has not chosen a role is a Guest, so first-time visitors get write access they should not have.
+
+Poprawka: fix(session): default to guest when no role is chosen

@@ -15,7 +15,7 @@ export function CloudCard({ cloud }: { cloud: Cloud }) {
         >
             <Image
                 src={cloud.imageUrl}
-                alt={cloud.name}
+                alt=""
                 width={220}
                 height={235}
                 className="h-auto w-28 md:w-32"

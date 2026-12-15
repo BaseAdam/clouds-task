@@ -46,6 +46,9 @@ export const sightingErrorMessages = {
     },
 };
 
+export const saveFailedMessage =
+    'Nie udało się zapisać obserwacji. Spróbuj ponownie.';
+
 const messages = sightingErrorMessages;
 
 export const sightingFormSchema = z.object({

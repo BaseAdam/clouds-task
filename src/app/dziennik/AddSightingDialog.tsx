@@ -18,8 +18,9 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 import type { Cloud } from '@/lib/clouds/schemas';
-import { addSighting } from '@/lib/sightings/actions';
+import { type ActionResult, addSighting } from '@/lib/sightings/actions';
 import {
+    saveFailedMessage,
     type SightingField,
     sightingFormSchema,
 } from '@/lib/sightings/schemas';
@@ -89,7 +90,13 @@ function AddSightingForm({
     });
 
     const onSubmit = handleSubmit(async (values) => {
-        const result = await addSighting(values);
+        // A rejected call (offline, server error) would otherwise leave the form silent.
+        const result = await addSighting(values).catch(
+            (error: unknown): ActionResult => {
+                console.error(error);
+                return { ok: false, message: saveFailedMessage };
+            },
+        );
         if (result.ok) {
             onSuccess();
             return;

@@ -5,6 +5,7 @@ import { z } from 'zod';
 import { api, ApiError } from '@/lib/api';
 import { getRole } from '@/lib/session/role';
 import {
+    saveFailedMessage,
     type SightingField,
     sightingErrorMessages,
     sightingFormSchema,
@@ -15,8 +16,6 @@ type FieldErrors = Partial<Record<SightingField, string>>;
 export type ActionResult =
     | { ok: true }
     | { ok: false; fieldErrors?: FieldErrors; message?: string };
-
-const saveFailed = 'Nie udało się zapisać obserwacji. Spróbuj ponownie.';
 
 const apiFields: Partial<Record<string, SightingField>> = {
     cloud_id: 'cloudId',
@@ -41,10 +40,15 @@ export async function addSighting(input: unknown): Promise<ActionResult> {
     const parsed = sightingFormSchema.safeParse(input);
     if (!parsed.success) {
         const fieldErrors: FieldErrors = {};
-        for (const issue of parsed.error.issues) {
-            fieldErrors[issue.path[0] as SightingField] ??= issue.message;
+        for (const [field, messages] of Object.entries(
+            z.flattenError(parsed.error).fieldErrors,
+        )) {
+            fieldErrors[field as SightingField] = messages?.[0];
         }
-        return { ok: false, fieldErrors };
+        // Input that is not an object has no field to show the error at.
+        return Object.keys(fieldErrors).length > 0
+            ? { ok: false, fieldErrors }
+            : { ok: false, message: saveFailedMessage };
     }
 
     const { cloudId, spottedOn, place, note } = parsed.data;
@@ -62,14 +66,14 @@ export async function addSighting(input: unknown): Promise<ActionResult> {
                 : null;
         if (fieldErrors) return { ok: false, fieldErrors };
         console.error(error);
-        return { ok: false, message: saveFailed };
+        return { ok: false, message: saveFailedMessage };
     }
 
     refresh();
     return { ok: true };
 }
 
-// Maps a 422 body to Polish messages; null when any issue is unknown.
+// Maps a 422 body to Polish messages; null when any issue is unknown or there are none.
 function toFieldErrors(body: unknown): FieldErrors | null {
     const parsed = validationErrorSchema.safeParse(body);
     if (!parsed.success) return null;
@@ -84,5 +88,5 @@ function toFieldErrors(body: unknown): FieldErrors | null {
         if (!message) return null;
         fieldErrors[field] ??= message;
     }
-    return fieldErrors;
+    return Object.keys(fieldErrors).length > 0 ? fieldErrors : null;
 }

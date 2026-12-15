@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 220 235">
+  <defs><linearGradient id="g-sir-pierzasty" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="170">
+    <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#e6eefb"/>
+  </linearGradient></defs>
+  <g fill="url(#g-sir-pierzasty)" opacity="1">
+  <ellipse cx="100" cy="124" rx="88" ry="46"/>
+  <circle cx="50" cy="96" r="26"/>
+  <circle cx="68" cy="70" r="20"/>
+  <circle cx="108" cy="76" r="38"/>
+  <circle cx="150" cy="96" r="30"/></g>
+  <circle cx="56" cy="130" r="12" fill="#d3def0"/>
+  <circle cx="146" cy="130" r="12" fill="#d3def0"/>
+  <circle cx="76" cy="106" r="15" fill="#fff"/>
+  <circle cx="78" cy="109" r="9.5" fill="#353845"/>
+  <circle cx="75" cy="105.5" r="3" fill="#fff"/>
+  <circle cx="126" cy="106" r="15" fill="#fff"/>
+  <circle cx="128" cy="109" r="9.5" fill="#353845"/>
+  <circle cx="125" cy="105.5" r="3" fill="#fff"/>
+  <path d="M65 84 Q76 77 87 84" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 84 Q126 77 137 84" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 127 Q101 137 110 127" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="rotate(12 112 44)">
+    <rect x="92" y="2" width="40" height="42" rx="4" fill="#2f3140"/>
+    <rect x="92" y="30" width="40" height="8" fill="#b5364a"/>
+    <ellipse cx="112" cy="44" rx="31" ry="7" fill="#2f3140"/>
+    <path d="M127 32 C146 20 152 2 141 -10 C143 6 136 20 124 30 Z" fill="#f2c14e"/>
+  </g>
+  <circle cx="126" cy="106" r="19" fill="none" stroke="#d4a017" stroke-width="3"/>
+  <path d="M140 119 Q152 140 140 162" fill="none" stroke="#d4a017" stroke-width="2"/>
+</svg>

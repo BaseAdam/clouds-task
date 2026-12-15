@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-10 -30 220 235">
+  <defs><linearGradient id="g-teczomira" gradientUnits="userSpaceOnUse" x1="0" y1="34" x2="0" y2="170">
+    <stop offset="0" stop-color="#fff6fa"/><stop offset="1" stop-color="#fbe2ee"/>
+  </linearGradient></defs>
+  <path d="M-4 150 A104 104 0 0 1 204 150" fill="none" stroke="#ff6b6b" stroke-width="8.5"/><path d="M4 150 A96 96 0 0 1 196 150" fill="none" stroke="#ffa94d" stroke-width="8.5"/><path d="M12 150 A88 88 0 0 1 188 150" fill="none" stroke="#ffd43b" stroke-width="8.5"/><path d="M20 150 A80 80 0 0 1 180 150" fill="none" stroke="#69db7c" stroke-width="8.5"/><path d="M28 150 A72 72 0 0 1 172 150" fill="none" stroke="#4dabf7" stroke-width="8.5"/><path d="M36 150 A64 64 0 0 1 164 150" fill="none" stroke="#9775fa" stroke-width="8.5"/>
+  <g fill="url(#g-teczomira)" opacity="1">
+  <ellipse cx="100" cy="124" rx="88" ry="46"/>
+  <circle cx="50" cy="96" r="26"/>
+  <circle cx="68" cy="70" r="20"/>
+  <circle cx="108" cy="76" r="38"/>
+  <circle cx="150" cy="96" r="30"/></g>
+  <circle cx="56" cy="130" r="12" fill="#f7b0cb"/>
+  <circle cx="146" cy="130" r="12" fill="#f7b0cb"/>
+  <circle cx="76" cy="106" r="15" fill="#fff"/>
+  <circle cx="78" cy="109" r="9.5" fill="#353845"/>
+  <circle cx="75" cy="105.5" r="3" fill="#fff"/>
+  <circle cx="126" cy="106" r="15" fill="#fff"/>
+  <circle cx="128" cy="109" r="9.5" fill="#353845"/>
+  <circle cx="125" cy="105.5" r="3" fill="#fff"/>
+  <path d="M65 84 Q76 77 87 84" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M115 84 Q126 77 137 84" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M92 127 Q101 137 110 127" fill="none" stroke="#353845" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <g transform="translate(70 54)">
+    <circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(0)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(72)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(144)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(216)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(288)"/>
+    <circle r="4" fill="#ffd43b"/>
+  </g>
+  <g transform="translate(96 42)">
+    <circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(0)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(72)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(144)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(216)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(288)"/>
+    <circle r="4" fill="#ffd43b"/>
+  </g>
+  <g transform="translate(122 44)">
+    <circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(0)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(72)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(144)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(216)"/><circle cx="0" cy="-6" r="5" fill="#ff8fb8" transform="rotate(288)"/>
+    <circle r="4" fill="#ffd43b"/>
+  </g>
+</svg>

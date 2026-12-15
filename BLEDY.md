@@ -39,3 +39,7 @@ Poprawka: fix(ui): give dialog close button an accessible name
 nitpick (non-blocking): `src/components/CloudCard.tsx:18` The image `alt` repeats the cloud name that the `h2` in the same link already provides, so the link is announced as "Kłębuś Kłębuś Zwykła". The image is decorative here and should have `alt=""`, as on the details page.
 
 Poprawka: fix(kolekcja): stop announcing cloud name twice in card
+
+issue (non-blocking): `src/components/Header.tsx:12` The header row does not wrap. At 360 px the logo, navigation and role switch need 404 px, so the page scrolls horizontally and the "Obserwator" button is cut off, while README and CONVENTIONS §5 require the view to work from 360 px.
+
+Poprawka: fix(header): wrap header on narrow screens

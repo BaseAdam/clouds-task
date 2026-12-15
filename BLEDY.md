@@ -19,3 +19,7 @@ Poprawka: fix(api): send array query params as repeated keys
 issue (blocking): `src/lib/session/role.ts:18` A visitor without the `role` cookie is treated as an Observer. README says that whoever has not chosen a role is a Guest, so first-time visitors get write access they should not have.
 
 Poprawka: fix(session): default to guest when no role is chosen
+
+issue (non-blocking): `src/lib/session/actions.ts:8` `setRole` stores `String(formData.get('role'))` without validation. A Server Action is a public endpoint, so any value (or the string `"null"`) can be written to the cookie. `getRole` happens to ignore invalid values, but input should be validated at the trust boundary with the existing `roleSchema`.
+
+Poprawka: fix(session): validate role before saving it

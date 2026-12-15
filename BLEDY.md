@@ -27,3 +27,7 @@ Poprawka: fix(session): validate role before saving it
 issue (blocking): `src/app/kolekcja/search-params.ts:4` nuqs updates are shallow by default, so clicking a rarity changes the URL but the Server Component never re-renders and the list stays unfiltered until a full reload. The parser needs `shallow: false`.
 
 Poprawka: fix(kolekcja): refetch clouds when rarity filter changes
+
+issue (non-blocking): `src/app/kolekcja/search-params.ts:4` `rzadkosc` is parsed with `parseAsString`, so any value is passed to the API and `?rzadkosc=xyz` ends on the error page (422). CONVENTIONS §2/§4 call for enum values from the `as const` array; `parseAsStringLiteral(RARITIES)` drops unknown values and types the state as `Rarity`.
+
+Poprawka: fix(kolekcja): ignore unknown rarity in URL

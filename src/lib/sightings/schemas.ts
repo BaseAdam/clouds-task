@@ -24,7 +24,6 @@ export const sightingSchema = z
         ...sighting,
         spottedOn: spotted_on,
     }));
-export type Sighting = z.infer<typeof sightingSchema>;
 
 export const sightingErrorMessages = {
     cloudId: {

@@ -23,13 +23,13 @@ export async function Header() {
                     Album chmurek
                 </Link>
 
-                <div className="flex flex-1 flex-wrap items-center gap-x-3 gap-y-2">
+                <div className="flex w-full flex-wrap items-center gap-x-3 gap-y-2 min-[426px]:contents">
                     <nav aria-label="Główna" className="flex gap-1">
                         <Button
                             asChild
                             variant="ghost"
                             size="sm"
-                            className="px-2 md:px-3"
+                            className="max-[426px]:px-2"
                         >
                             <Link href="/kolekcja">Kolekcja</Link>
                         </Button>
@@ -37,7 +37,7 @@ export async function Header() {
                             asChild
                             variant="ghost"
                             size="sm"
-                            className="px-2 md:px-3"
+                            className="max-[426px]:px-2"
                         >
                             <Link href="/dziennik">Dziennik</Link>
                         </Button>
@@ -52,7 +52,7 @@ export async function Header() {
                                     name="role"
                                     value={role}
                                     size="sm"
-                                    className="px-2 md:px-3"
+                                    className="max-[426px]:px-2"
                                     variant={
                                         role === currentRole
                                             ? 'primary'
